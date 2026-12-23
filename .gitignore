@@ -53,3 +53,22 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Project test executables, local build files and secrets
+/test_image
+/test_filters
+/test_edges
+/test_lbp
+/test_noise
+/test_metrics
+/build/
+/work/
+.zig-cache/
+*.tmp
+*.swp
+*.log
+.env
+.env.*
+*.key
+*.pem
+.git-credentials
