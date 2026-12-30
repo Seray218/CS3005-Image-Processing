@@ -72,3 +72,10 @@ dkms.conf
 *.key
 *.pem
 .git-credentials
+/cs3005
+/test_*
+!/tests/
+/experiments/runner
+*.zip
+__pycache__/
+*.pyc
