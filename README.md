@@ -75,7 +75,9 @@ It is an audit trail, not a batch interpreter.
 
 ## Deliverables
 
-- [Technical report (Turkish)](docs/report.pdf) and [15-minute silent automated demo](docs/demo.mp4)
+See the [pre-merge audit and video index](docs/AUDIT.md) for the repeat measurements and checklist.
+
+- [Technical report (Turkish)](docs/report.pdf) and [17-minute silent automated demo](docs/demo.mp4)
 - [Tests](docs/TESTS.md), [contributions and AI use](docs/CONTRIBUTIONS.md)
 - [Plan](experiments/PLAN.md), [experimental report and reproduction](experiments/README.md)
 - [Raw timings](experiments/raw.csv), [36 results](experiments/summary.csv),

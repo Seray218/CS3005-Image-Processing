@@ -1,7 +1,7 @@
 # Doğruluk ve dayanıklılık testleri
 
 Windows, Zig 0.13.0 cc, GNU Make 4.4.1. Kaynaklar temiz bir çalışma
-kopyasında aşağıdaki seçeneklerle derlendi. 10 paketin tamamı geçti.
+kopyasında aşağıdaki seçeneklerle derlendi. 11 paketin tamamı geçti.
 Uyarılar hata sayıldı. Assertion kontrolleri açıktı.
 
 ```sh
@@ -51,6 +51,7 @@ H hatalı girdidir.
 | 34 | session G | Reset, undo ve geçmiş dışa aktarımı | Yedi başarılı satır | Metin birebir eşleşti | Geçti |
 | 35 | menu H | tests/menu.in içindeki sekiz hatalı komut | Görüntü aynı | Sekiz ret, MSE 0 | Geçti |
 | 36 | menu G | Negatif, yüklemeyi iptal et, çıkışta kaydet | M=10, değerler 10..3 | 10 9 8 7 / 6 5 4 3 | Geçti |
+| 37 | menu H | Komut içinde CR, NUL ve aşırı uzun satır | Üç ret, değişmeyen görüntü | 3 ret, 0..7, geri alma boş | Geçti |
 
 ## Bellek ve menü kontrolleri
 

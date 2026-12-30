@@ -11,6 +11,7 @@ yazarlığını kanıtlamaz. İnsan incelemesi doğrulanmamış satırlar beklem
 | Geometri, yoğunluk, PGM, menü ve ilk üç ek testin arşiv sürümü | AysenazKarakus yüklemesi, bireysel yazarlık ayrıştırılamıyor | Codex teknik karşılaştırması | ed022c4 içindeki ZIP |
 | Arşiv entegrasyonu, düzeltmeler, yeni menü ve oturum yönetimi, Makefile, test genişletmeleri | OpenAI Codex | İki öğrencinin incelemesi bekleniyor | Bu PR, src/menu.c, src/session.c, tests/test_session.c, tests/memory.c |
 | Yeni belgeler, teknik rapor ve otomatik gösterim | OpenAI Codex | İki öğrencinin incelemesi bekleniyor | README, docs |
+| PR #2 son denetimi, CR doğrulaması, menü regresyon testi, video eki ve tekrar ölçümleri | OpenAI Codex | Öğrenci incelemesi bekliyor | docs/AUDIT.md, tests/test_menu.c |
 
 ## AI-use statement
 
@@ -25,7 +26,7 @@ eşikleri kontrol eder. Küçültme 2x2 blok ortalamalarıyla elle karşılaşt�
 Kaydetme sonrası geri alma ve sıfırlama, son kaydedilen piksellere karşı
 sınandı. Derleme, hata enjeksiyonu ve test sonuçları TESTS.md içindedir.
 
-Video gerçek C uygulamasının çalıştırıldığı 30 ayrı oturumdan elde edilen
+Video gerçek C uygulamasının çalıştırıldığı 32 ayrı oturumdan elde edilen
 girdi, çıktı ve konsol ölçümlerini Türkçe açıklamalarla sunar. Python,
 Pillow ve FFmpeg görselleştirme için, ReportLab teknik rapor için kullanıldı.
 Video sessiz ve otomatik hazırlanmıştır. Öğrencilerin canlı gösterimini veya

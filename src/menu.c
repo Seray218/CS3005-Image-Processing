@@ -29,18 +29,25 @@ static void help(void)
 static int read_line(char *line)
 {
     size_t n = 0;
-    bool valid = true;
+    bool valid = true, cr = false;
     int c;
     while ((c = getchar()) != EOF && c != '\n') {
+        /* Only allow CR as part of a final CRLF, never splice tokens. */
+        if (cr)
+            valid = false;
+        if (c == '\r') {
+            cr = true;
+            continue;
+        }
         if (n >= LINE - 1 || !c)
             valid = false;
-        else if (c != '\r')
+        else
             line[n++] = (char)c;
     }
     line[n] = '\0';
     if (c == EOF && (!n || ferror(stdin)))
         return -1;
-    return valid && n ? 1 : 0;
+    return valid && n && (!cr || c == '\n') ? 1 : 0;
 }
 
 static bool number(const char *s, uintmax_t max, uintmax_t *v)
