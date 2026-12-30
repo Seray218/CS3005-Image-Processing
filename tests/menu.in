@@ -1,0 +1,16 @@
+load data/small.pgm
+threshold 11
+brightness 999999999999999999999999
+enlarge 1.5
+reduce -1
+gaussian 3 nan
+noise 0.2 -1
+crop 0 0 5 5
+rotate 450
+metrics
+negative
+load data/small.pgm
+cancel
+stats
+exit
+save test_cli.pgm

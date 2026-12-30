@@ -1,24 +1,95 @@
 # CS3005-Image-Processing
 Interactive grayscale image processing and analysis application in C
 
+## Run the application
 
-C11 storage and filtering for the project's ASCII PGM (P2) sample range.
-File parsing and an application entry point are outside this module.
-
-## Build and test
-
-With GNU Make and a C11 compiler, run these commands from the project directory.
+Use a C11 compiler with libm and GNU Make. These commands run from the repository root.
+On Windows, substitute the .exe names. The application has no Python dependency.
 
 ```sh
-make
-make test
+make CC=gcc
+./cs3005
+make test CC=gcc
+make check-memory CC=gcc
 make clean
 ```
 
-The default target builds all six objects. The test target builds and runs all six
-suites. Clean uses rm. Use `make test CC=gcc` to select GCC. Keep assertions enabled.
+For Zig 0.13 use `make CC="zig cc" test check-memory`. Clean uses rm.
+To compile without Make in a shell with glob expansion, run
+`cc -std=c11 -Wall -Wextra -Wpedantic -Iinclude src/*.c -lm -o cs3005`.
+Use a writable checkout for tests. Reserve test_*.pgm, test_hist.csv and
+test_history.txt in the root for test fixtures.
 
-Direct build without Make (use .exe suffixes on Windows)
+Enter one command per line. Use unquoted paths, including spaces.
+Type help for the complete menu. A sample session follows.
+
+```text
+load experiments/clean/building.pgm
+stats
+median 3
+stretch
+sobel 35
+undo
+metrics
+compare experiments/clean/tree.pgm
+hist histogram.csv
+save restored.pgm
+history operations.txt
+exit
+```
+
+The menu reads whole lines (up to 1023 bytes). File commands use the rest of
+the line as the path. Output paths can overwrite existing files, so use new
+names. A dirty load, reset or exit offers `save PATH`, `discard` or `cancel`.
+On EOF the application warns if dirty and releases memory. Use exit for a
+save prompt. Sessions retain a pristine original, current result, one undo
+step and a snapshot of the last save. Dirty state compares pixels, dimensions
+and range. Reset is itself undoable. A successful load starts a new image
+and clears undo. The chronological session log keeps successful loads, edits
+with parameters, undo, reset and saves across loads. Export it with history.
+It is an audit trail, not a batch interpreter.
+
+## Input and transformations
+
+- P2 only. Whitespace and # comments are accepted. Dimensions must be
+  positive, max_gray must be 1..255, and exactly width times height decimal
+  samples must lie in 0..max_gray. Preserve the declared range on load/save.
+- `enlarge N` duplicates each pixel into an N by N square. `reduce N` uses
+  disjoint N by N block means rounded to nearest, half up. N is a positive
+  integer. Reject partial blocks on either axis. N=1 returns an independent copy.
+- `rotate 90`, `rotate 180`, `rotate 270` are clockwise. flipx swaps left
+  and right, flipy swaps top and bottom. `crop X Y W H` starts at zero-based
+  coordinates from the upper left. The entire positive rectangle must fit.
+- For peak M, negative computes M-p. brightness adds a signed integer then
+  clips to [0,M]. stretch maps observed extrema linearly onto [0,M].
+  threshold T maps p >= T to M and the rest to zero, with T in [0,M].
+- stats prints extrema, mean and population standard deviation. hist PATH
+  writes value,count and all 256 bins of round(255*p/M). equalize maps the
+  cumulative count C to round(M*(C-Cmin)/(N-Cmin)) for occupied bins,
+  where N counts pixels and Cmin is the first positive cumulative count.
+  Equalization and stretch retain a constant image. Rounding is half up.
+- Filter K is 3 or 5. Supply finite positive sigma for Gaussian and Canny.
+  Omit the Sobel/Prewitt threshold for grayscale. metrics compares with
+  the original. compare PATH uses another P2 image and compare alone uses
+  the original. LBP output always uses max_gray 255.
+
+## Deliverables
+
+See the [pre-merge audit and video index](docs/AUDIT.md) for the repeat measurements and checklist.
+
+- [Technical report (Turkish)](docs/report.pdf) and [17-minute silent automated demo](docs/demo.mp4)
+- [Tests](docs/TESTS.md), [contributions and AI use](docs/CONTRIBUTIONS.md)
+- [Plan](experiments/PLAN.md), [experimental report and reproduction](experiments/README.md)
+- [Raw timings](experiments/raw.csv), [36 results](experiments/summary.csv),
+  [Canny counts](experiments/canny.csv). Reproduce in a copy to protect measurements.
+- [Small sample](data/small.pgm) and [prepared images](experiments/clean)
+
+## Structure and ownership
+
+- main starts the menu. menu handles commands, session owns snapshots and log,
+  pgm handles files, geometry and intensity implement preprocessing.
+- Each module has its own test under tests. The Makefile links all ten modules.
+- To run the six original suites directly, use the following commands.
 
 ```sh
 cc -std=c11 -Wall -Wextra -Wpedantic -Iinclude src/image.c tests/test_image.c -o test_image
@@ -35,12 +106,12 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Iinclude src/image.c src/filters.c src/met
 ./test_metrics
 ```
 
-## Structure and ownership
+### Core image API
 
 - `include/image.h` and `src/image.c` provide storage, validation, cloning and cleanup.
 - `include/filters.h` and `src/filters.c` provide the three filters.
 - `tests/test_image.c` and `tests/test_filters.c` exercise both modules.
-- `data/` and `experiments/` are reserved for future inputs and experiments.
+- `data/` and `experiments/` contain the inputs and measured results.
 
 `image_create(width, height, max_gray)` allocates a zero-filled, contiguous
 uint8_t array indexed by y * width + x. Both dimensions must be positive and
